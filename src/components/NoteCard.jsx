@@ -15,23 +15,24 @@ export default function NoteCard({
 }) {
   const [hover, setHover] = useState(false);
   const isTrash = view === "trash";
-  const isArchived = view === "archive";
+  const isArchive = view === "archive";
+  const noteColor = note.color || { bg: "#ffffff", border: "#cccccc" };
 
   return (
     <div
       onClick={() => onClick(note)}
       onMouseEnter={() => setHover(true)}
-      onMouseLeave={() => setHover(true)}
+      onMouseLeave={() => setHover(false)}
       style={{
-        background: note.color.bg,
-        border: `1.5px solid ${hover ? note.color.border : note.color.border + "80"}`,
+        background: noteColor.bg,
+        border: `1.5px solid ${hover ? noteColor.border : noteColor.border + "80"}`,
         borderRadius: 16,
         padding: "16px 18px",
         cursor: "pointer",
         position: "relative",
         transition: "transform 0.15s, box-shadow 0.15s, border-color 0.15s",
         transform: hover ? "translateY(-2px)" : "none",
-        boxShadow: hover ? `0 8px 24px ${note.color.border}28` : "none",
+        boxShadow: hover ? `0 8px 24px ${noteColor.border}28` : "none",
         breakInside: "avoid",
         marginBottom: 14,
       }}
@@ -116,7 +117,7 @@ export default function NoteCard({
             opacity: hover ? 1 : 0,
             transition: "opacity 0.15s",
           }}
-          onCanPlay={(e) => e.stopPropagation()}
+          onClick={(e) => e.stopPropagation()}
         >
           {/* Show Pin/Unpin button if not in trash */}
           {isTrash ? (

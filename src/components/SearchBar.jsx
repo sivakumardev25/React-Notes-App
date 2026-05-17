@@ -7,7 +7,7 @@ export default function SearchBar({
   view,
   filterTag,
   onClearTag,
-  onToggleSideBar,
+  onToggleSidebar,
 }) {
   return (
     <div
@@ -23,7 +23,7 @@ export default function SearchBar({
     >
       {/* Sidebar toggle button - Hamburger button */}
       <button
-        onClick={onToggleSideBar}
+        onClick={onToggleSidebar}
         style={{
           background: "transparent",
           border: "none",
