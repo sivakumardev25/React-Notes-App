@@ -3,7 +3,7 @@ import NoteCard from "../components/NoteCard";
 export default function Trash({
   filtered,
   onRestore,
-  onDeletePermanently,
+  onDeletePermanent,
   onEmptyTrash,
 }) {
   return (
@@ -55,7 +55,7 @@ export default function Trash({
             key={n.id}
             note={n}
             onRestore={onRestore}
-            onDeletePermanently={onDeletePermanently}
+            onDeletePermanent={onDeletePermanent}
             view="trash"
           />
         ))}
